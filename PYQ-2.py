@@ -1,45 +1,55 @@
 from pymongo import MongoClient
 
-client  =  MongoClient("mongodb://127.0.0.1:27017/")
+client = MongoClient("mongodb://127.0.0.1:27017/")
 
 db = client["pyq"]
 emps = db["Employee"]
 
-data =[{"Emp-id":101,"Name":"Rohit","Dept":"CS","sal":40000,"Exp":15},
-       {"Emp-id":102,"Name":"Shiv","Dept":"CA","sal":50000,"Exp":6},
-       {"Emp-id":103,"Name":"Atharv","Dept":"Bank","sal":90000,"Exp":25},
-       {"Emp-id":104,"Name":"Omsai","Dept":"HR","sal":40000,"Exp":7},
-       {"Emp-id":105,"Name":"Yash","Dept":"CORE","sal":27000,"Exp":5},
-       ]
+# Create an Employee collection and perform the following operations.
+
+# Q1. Insert 5 employee records
+data = [
+    {"Emp_id": 101, "Name": "Rohit", "Dept": "CS", "Salary": 40000, "Exp": 15},
+    {"Emp_id": 102, "Name": "Shiv", "Dept": "CA", "Salary": 50000, "Exp": 6},
+    {"Emp_id": 103, "Name": "Atharv", "Dept": "Bank", "Salary": 90000, "Exp": 25},
+    {"Emp_id": 104, "Name": "Omsai", "Dept": "HR", "Salary": 40000, "Exp": 7},
+    {"Emp_id": 105, "Name": "Yash", "Dept": "CORE", "Salary": 27000, "Exp": 5},
+]
 emps.insert_many(data)
+
+print("Q1. All employee records:")
 for emp in emps.find():
     print(emp)
-print("\n1.sal between 30k to 50k\n")
-for emp in emps.find({"sal":{"$gt":30000,"$lte":50000}}):
+
+# Q2. Display employees with salary between 30000 and 50000
+print("\nQ2. Employees with salary between 30000 and 50000:")
+for emp in emps.find({"Salary": {"$gt": 30000, "$lte": 50000}}):
     print(emp)
 
-print("\n2. update dept name of yash\n")
-
-emps.update_one({"Name":"Yash"},{"$set":{"Dept":"Web"}})
-
-print("\n Dept update of yash\n")
-for emp in emps.find({"Name":"Yash"}):
+# Q3. Update the department of Yash
+print("\nQ3. Update department of Yash to Web:")
+emps.update_one({"Name": "Yash"}, {"$set": {"Dept": "Web"}})
+for emp in emps.find({"Name": "Yash"}):
     print(emp)
 
-print("\norder with sal\n")
-for emp in emps.find().sort("sal",-1).limit(3):
+# Q4. Display top 3 highest paid employees
+print("\nQ4. Top 3 highest paid employees:")
+for emp in emps.find().sort("Salary", -1).limit(3):
     print(emp)
 
-print("having higest sal")
-for emp in emps.find().sort("sal",-1).limit(1):
+# Q5. Display the highest paid employee
+print("\nQ5. Highest paid employee:")
+for emp in emps.find().sort("Salary", -1).limit(1):
     print(emp)
 
-print("\nEmp from HR deptn")
-
-for emp in emps.find({"Dept":"HR"}):
+# Q6. Display employees from HR department
+print("\nQ6. Employees from HR department:")
+for emp in emps.find({"Dept": "HR"}):
     print(emp)
-print("\ndescending order of sal\n")
-for emp in emps.find().sort("sal",-1):
+
+# Q7. Display employees in descending order of salary
+print("\nQ7. Employees in descending order of salary:")
+for emp in emps.find().sort("Salary", -1):
     print(emp)
 
 emps.delete_many({})
